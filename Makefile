@@ -1,4 +1,4 @@
-.PHONY: build test serve import import-go migrate clean
+.PHONY: build test serve import import-go fetch migrate clean
 
 build:          ## Build the site into build/
 	.venv/bin/python -m src.build
@@ -14,6 +14,10 @@ import:         ## Import recipes exported by RecipeScanner from ~/Downloads
 
 import-go:      ## As above, but actually copy them in
 	.venv/bin/python tools/import_recipes.py
+
+fetch:          ## Turn a recipe web page into incoming/<Slug>.md:  make fetch URL=https://...
+	@test -n "$(URL)" || (echo 'Usage: make fetch URL=https://... [ARGS="--category Dinner --cuisine American"]' && exit 1)
+	.venv/bin/python tools/fetch_recipe.py "$(URL)" $(ARGS)
 
 migrate:        ## Re-run the one-time corpus migration (writes to recipes/)
 	.venv/bin/python tools/migrate_corpus.py --dry-run

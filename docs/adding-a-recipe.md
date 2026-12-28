@@ -22,6 +22,23 @@ will silently overwrite a recipe whose slug already exists, and it is gone unles
 import refuses without `--replace`, and validates the whole corpus with the new files staged in
 before copying anything, so a bad file never reaches `recipes/`.
 
+## From a website
+
+```bash
+make fetch URL=https://www.allrecipes.com/big-mac-pot-pie-recipe-11996405
+# read incoming/BigMacPotPie.md over and fix anything odd
+make import && make import-go
+```
+
+This reads the schema.org recipe data most recipe sites embed for search engines, and writes
+`incoming/<Slug>.md` with Authors set to the site and an "Adapted from:" link. If the page's
+category or cuisine doesn't match the vocabulary, it says so and asks you to choose:
+`make fetch URL=... ARGS="--category Dinner --cuisine American"`. `--author` credits someone
+other than the site.
+
+Read the file before importing. Sites' data drops ingredient groups (a recipe's sauce
+ingredients come through in the main list) and sometimes carries stray lines.
+
 ## By hand
 
 ```bash
