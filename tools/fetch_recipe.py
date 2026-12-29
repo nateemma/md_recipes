@@ -254,21 +254,27 @@ def build_recipe(
     cuisine = cuisine or pick(
         _strings(data.get("recipeCuisine")), vocab.cuisines, vocab.cuisine_variants
     )
-    missing = []
+    missing, fill = [], []
     if not category:
         missing.append(
-            f"--category (the page says {_strings(data.get('recipeCategory')) or 'nothing'}; "
-            f"choose one of: {', '.join(vocab.categories)})"
+            f"Category: the page says {_strings(data.get('recipeCategory')) or 'nothing'}; "
+            f"choose one of: {', '.join(vocab.categories)}"
         )
+        fill.append("CATEGORY=...")
     if not cuisine:
         missing.append(
-            f"--cuisine (the page says {_strings(data.get('recipeCuisine')) or 'nothing'}; "
-            f"choose one of: {', '.join(vocab.cuisines)})"
+            f"Cuisine: the page says {_strings(data.get('recipeCuisine')) or 'nothing'}; "
+            f"choose one of: {', '.join(vocab.cuisines)}"
         )
+        fill.append("CUISINE=...")
     if missing:
+        # Show the make form: that is how this is normally run. (Running the script
+        # directly takes --category / --cuisine instead.)
         raise FetchError(
-            "The page doesn't say which category or cuisine fits the site's vocabulary. "
-            "Run it again with:\n  " + "\n  ".join(missing)
+            "The page doesn't say which category or cuisine fits the site's vocabulary.\n  "
+            + "\n  ".join(missing)
+            + f"\nRun it again, filling in the choice:\n  make fetch URL='{url}' {' '.join(fill)}"
+            + "\n(Put quotes around two-word choices: CUISINE='Middle Eastern'.)"
         )
 
     description = clean(data.get("description"))

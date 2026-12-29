@@ -26,7 +26,11 @@
     "SideS" : "Sides"
   },
   "cuisineVariants" : {
-
+    "Chinese" : "Asian",
+    "Japanese" : "Asian",
+    "Korean" : "Asian",
+    "Thai" : "Asian",
+    "Vietnamese" : "Asian"
   },
   "cuisines" : [
     "French",

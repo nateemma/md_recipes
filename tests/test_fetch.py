@@ -107,7 +107,7 @@ def test_unmatched_category_asks_rather_than_guesses():
     data = dict(RECIPE, recipeCategory=["Entree"], recipeCuisine=[])
     with pytest.raises(fetch_recipe.FetchError) as err:
         build(data)
-    assert "--category" in str(err.value) and "--cuisine" in str(err.value)
+    assert "CATEGORY=" in str(err.value) and "CUISINE=" in str(err.value)
     r = build(data, category="Dinner", cuisine="American")
     assert (r.category, r.cuisine) == ("Dinner", "American")
 
