@@ -16,6 +16,7 @@ tells you what it is going to do first.
 from __future__ import annotations
 
 import argparse
+import shlex
 import shutil
 import sys
 import tempfile
@@ -137,7 +138,14 @@ def main() -> int:
         print(f"  {'moved' if args.move else 'imported'} {path.name}")
 
     print(f"\n{len(to_copy)} recipe(s) imported. Now:")
-    print("  git add recipes/ && git commit && git push")
+    # A ready-to-paste command, message included: a bare `git commit` opens an
+    # editor, which is not what anyone wants mid-import.
+    titles = [recipe.title for _, recipe in to_copy]
+    message = f"Add {titles[0]}" if len(titles) == 1 else (
+        f"Add {', '.join(titles[:-1])} and {titles[-1]}" if len(titles) <= 3
+        else f"Add {len(titles)} recipes"
+    )
+    print(f"  git add recipes/ && git commit -m {shlex.quote(message)} && git push")
     return 0
 
 
